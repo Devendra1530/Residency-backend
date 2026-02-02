@@ -1,0 +1,281 @@
+{
+  "info": {
+    "name": "Residency Payment API",
+    "description": "Collection for testing Razorpay payment integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Payment Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookingId\": \"{{bookingId}}\",\n  \"amount\": 5000,\n  \"email\": \"guest@example.com\",\n  \"phone\": \"9876543210\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/payments/create-order",
+          "host": ["{{base_url}}"],
+          "path": ["api", "payments", "create-order"]
+        },
+        "description": "Create a Razorpay order for a booking payment"
+      },
+      "response": []
+    },
+    {
+      "name": "Verify Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"razorpayOrderId\": \"{{razorpayOrderId}}\",\n  \"razorpayPaymentId\": \"{{razorpayPaymentId}}\",\n  \"razorpaySignature\": \"{{razorpaySignature}}\",\n  \"bookingId\": \"{{bookingId}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/payments/verify",
+          "host": ["{{base_url}}"],
+          "path": ["api", "payments", "verify"]
+        },
+        "description": "Verify payment signature with Razorpay"
+      },
+      "response": []
+    },
+    {
+      "name": "Record Failed Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"razorpayOrderId\": \"{{razorpayOrderId}}\",\n  \"bookingId\": \"{{bookingId}}\",\n  \"reason\": \"User cancelled payment\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/payments/failed",
+          "host": ["{{base_url}}"],
+          "path": ["api", "payments", "failed"]
+        },
+        "description": "Record a failed payment attempt"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Payment by Booking",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/payments/booking/{{bookingId}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "payments", "booking", "{{bookingId}}"]
+        },
+        "description": "Get payment details for a specific booking"
+      },
+      "response": []
+    },
+    {
+      "name": "Admin: Get All Payments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/payments/admin/all?status=completed&limit=20&skip=0",
+          "host": ["{{base_url}}"],
+          "path": ["api", "payments", "admin", "all"],
+          "query": [
+            {
+              "key": "status",
+              "value": "completed",
+              "description": "Filter by status: pending, completed, failed, refunded"
+            },
+            {
+              "key": "startDate",
+              "value": "2024-01-01",
+              "disabled": true,
+              "description": "Filter by start date (ISO format)"
+            },
+            {
+              "key": "endDate",
+              "value": "2024-01-31",
+              "disabled": true,
+              "description": "Filter by end date (ISO format)"
+            },
+            {
+              "key": "limit",
+              "value": "20",
+              "description": "Number of results per page"
+            },
+            {
+              "key": "skip",
+              "value": "0",
+              "description": "Number of results to skip"
+            }
+          ]
+        },
+        "description": "List all payments with optional filters and pagination"
+      },
+      "response": []
+    },
+    {
+      "name": "Admin: Get Payment Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/payments/admin/stats",
+          "host": ["{{base_url}}"],
+          "path": ["api", "payments", "admin", "stats"],
+          "query": [
+            {
+              "key": "startDate",
+              "value": "2024-01-01",
+              "disabled": true,
+              "description": "Filter statistics from start date"
+            },
+            {
+              "key": "endDate",
+              "value": "2024-01-31",
+              "disabled": true,
+              "description": "Filter statistics to end date"
+            }
+          ]
+        },
+        "description": "Get payment statistics including status breakdown and overall totals"
+      },
+      "response": []
+    },
+    {
+      "name": "Admin: Get Payment Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/payments/admin/dashboard?days=30",
+          "host": ["{{base_url}}"],
+          "path": ["api", "payments", "admin", "dashboard"],
+          "query": [
+            {
+              "key": "days",
+              "value": "30",
+              "description": "Number of days to include in dashboard"
+            }
+          ]
+        },
+        "description": "Get dashboard data including daily revenue, payment methods, and recent transactions"
+      },
+      "response": []
+    },
+    {
+      "name": "Admin: Process Refund (Full)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"Guest cancelled booking\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/payments/{{paymentId}}/refund",
+          "host": ["{{base_url}}"],
+          "path": ["api", "payments", "{{paymentId}}", "refund"]
+        },
+        "description": "Process full refund for a completed payment"
+      },
+      "response": []
+    },
+    {
+      "name": "Admin: Process Refund (Partial)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 2500,\n  \"reason\": \"Partial refund for service cancellation\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/payments/{{paymentId}}/refund",
+          "host": ["{{base_url}}"],
+          "path": ["api", "payments", "{{paymentId}}", "refund"]
+        },
+        "description": "Process partial refund for a completed payment"
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Bookings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/bookings",
+          "host": ["{{base_url}}"],
+          "path": ["api", "bookings"]
+        },
+        "description": "Get all bookings (for reference when setting up payment tests)"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:4000",
+      "type": "string"
+    },
+    {
+      "key": "bookingId",
+      "value": "",
+      "type": "string",
+      "description": "Set this to a booking ID for testing"
+    },
+    {
+      "key": "razorpayOrderId",
+      "value": "",
+      "type": "string",
+      "description": "Set this to the order ID returned from create-order endpoint"
+    },
+    {
+      "key": "razorpayPaymentId",
+      "value": "",
+      "type": "string",
+      "description": "Set this to the payment ID from Razorpay response"
+    },
+    {
+      "key": "razorpaySignature",
+      "value": "",
+      "type": "string",
+      "description": "Set this to the signature from Razorpay response"
+    },
+    {
+      "key": "paymentId",
+      "value": "",
+      "type": "string",
+      "description": "Set this to a payment ID for refund testing"
+    }
+  ]
+}
